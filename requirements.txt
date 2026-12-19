@@ -1,0 +1,15 @@
+fonttools[woff]==4.68.0
+uharfbuzz==0.57.0
+freetype-py==2.5.1
+numpy==2.5.3
+opencv-python-headless==5.0.0.93
+scikit-image==0.26.0
+skia-pathops==0.9.2
+shapely==2.1.2
+brotli==1.2.1
+pymupdf==1.28.2
+playwright==1.65.2
+python-docx==1.2.0
+python-pptx==1.0.2
+pillow==12.3.0
+lxml==6.1.3

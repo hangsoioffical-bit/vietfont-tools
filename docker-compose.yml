@@ -1,0 +1,36 @@
+# VietFont Shield. Local use: docker compose up -d --build, then open http://127.0.0.1:8766/shield/
+# Public use behind a Cloudflare Tunnel: fill TUNNEL_TOKEN in .env and add --profile tunnel.
+services:
+  shield:
+    build: .
+    image: vietfont-shield:latest
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/data
+    ports:
+      - "127.0.0.1:8766:8766"        # only this machine; the tunnel reaches the container over the inner network
+    # one job peaks at ~1 GB (200k characters, HTML); see shield/docs/KNOWN-LIMITATIONS.md
+    mem_limit: ${SHIELD_CONTAINER_MEMORY:-4g}
+    pids_limit: 512
+    shm_size: 256m
+    networks: [inner]
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "5"}
+
+  tunnel:
+    profiles: [tunnel]
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN:-}
+    depends_on: [shield]
+    networks: [inner]
+    mem_limit: 256m
+
+networks:
+  inner: {}

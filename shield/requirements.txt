@@ -1,0 +1,22 @@
+# VFE Shield - runtime and lab dependencies (all free/local). Versions are the ones measured with.
+# No package was installed for Shield: everything below was already present in the global Python 3.12.
+fonttools[woff]==4.68.0     # font parsing/building, subsetter, instancer, cu2qu
+uharfbuzz==0.57.0           # shaping (text planning, fidelity gate)
+freetype-py                 # rasterisation (fidelity gate, lab rendering)
+numpy==2.5.3
+scipy==1.18.1               # statistics (verifier p-values, Tardos bounds)
+opencv-python==5.0.0        # image ops (gate blur, raster decoder registration)
+scikit-image==0.26.0        # SSIM
+skia-pathops==0.9.2         # boolean path ops (fragmentation)
+shapely==2.1.2              # polygon containment (fragment islands)
+brotli==1.2.1               # WOFF2
+pymupdf==1.28.2             # runtime: PDF release check (fidelity.pdf_check); lab: PDF attacks
+playwright                  # runtime: the HTML release check needs Chromium (an installed headless shell);
+                            # without it HTML artifacts are refused unless the caller opts out explicitly
+rapidocr_onnxruntime        # lab: OCR attack (L3)
+onnxruntime==1.30.0
+# external tools used by the lab: pdftotext (poppler, on PATH), node 24 (on PATH)
+# npm (installed into VFE_shield_data/node_ocr, not into the repo or the global Python):
+#   tesseract.js@5.1.1  -> Tesseract 5 WASM; language model vie.traineddata downloaded on first use into
+#                          VFE_shield_data/models/tessdata (sha256 112f6fd1d04ab4cb0208cad9cada8de214ae33a1e4db3750ffcda69262aef0a8)
+# setup: cd VFE_shield_data/node_ocr && npm init -y && npm install tesseract.js@5

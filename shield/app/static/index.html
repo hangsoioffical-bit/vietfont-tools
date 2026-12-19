@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="shield-telemetry" content=""><title>Shield · Vietnamese Font Editor</title><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/shield/assets/shield.css"><link rel="icon" href="/shield/assets/icon.svg" type="image/svg+xml"><script src="/shield/assets/theme-init.js"></script></head>
+<body>
+<a class="skip" href="#view">Bỏ qua tới nội dung</a>
+<div id="login" class="login" hidden>
+  <form class="login-card" id="login-form" novalidate>
+    <span class="brand"><span class="brand-icon" aria-hidden="true">ă</span><span>Vietnamese<br><b>Font Editor</b></span></span>
+    <span class="eyebrow">Shield 1.0</span>
+    <h1>Đăng nhập</h1>
+    <p class="muted" id="login-hint">Nhập email, Shield gửi cho bạn mã 6 số. Không cần mật khẩu.</p>
+    <label class="field">Email<input id="login-email" type="email" autocomplete="email" required></label>
+    <label class="field" id="login-code-field" hidden>Mã trong thư<input id="login-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></label>
+    <p id="login-reason" class="notice info" hidden></p>
+    <p id="login-error" class="notice error" role="alert" hidden></p>
+    <button class="btn primary large" type="submit" id="login-btn">Gửi mã</button>
+    <button class="btn subtle" type="button" id="login-back" hidden>Đổi email</button>
+    <button class="btn" type="button" id="login-vfe" hidden>Dùng tài khoản VFE (vietfont.vn)</button>
+    <button class="btn subtle" type="button" id="login-guest" hidden>Tiếp tục không cần email</button>
+  </form>
+</div>
+<div id="app" hidden>
+<aside class="sidebar" id="sidebar" aria-label="Điều hướng Shield">
+  <a class="brand" href="#/" aria-label="Shield, tổng quan"><span class="brand-icon" aria-hidden="true">ă</span><span>Vietnamese<br><b>Font Editor</b></span></a>
+  <div class="sidebar-label">Shield</div>
+  <a class="nav" href="#/" data-route="overview"><span class="ico ico-overview" aria-hidden="true"></span><span class="nav-label">Tổng quan</span></a>
+  <a class="nav" href="#/protect" data-route="protect"><span class="ico ico-shield" aria-hidden="true"></span><span class="nav-label">Bảo vệ</span></a>
+  <a class="nav" href="#/trace" data-route="trace"><span class="ico ico-trace" aria-hidden="true"></span><span class="nav-label">Truy vết</span></a>
+  <div class="sidebar-label sl-gap">Quản lý</div>
+  <a class="nav" href="#/library" data-route="library"><span class="ico ico-book" aria-hidden="true"></span><span class="nav-label">Thư viện tài liệu</span></a>
+  <a class="nav" href="#/copies" data-route="copies"><span class="ico ico-copies" aria-hidden="true"></span><span class="nav-label">Bản phát hành</span></a>
+  <a class="nav" href="#/verify" data-route="verify"><span class="ico ico-verify" aria-hidden="true"></span><span class="nav-label">Đối chiếu</span></a>
+  <a class="nav" href="#/activity" data-route="activity"><span class="ico ico-activity" aria-hidden="true"></span><span class="nav-label">Hoạt động</span></a>
+  <a class="nav" href="#/settings" data-route="settings"><span class="ico ico-settings" aria-hidden="true"></span><span class="nav-label">Thiết lập</span></a>
+  <div class="sidebar-bottom"><span class="online-dot"></span> Chạy trên máy này<br><small id="side-ws"></small><span class="plan-pill" id="side-plan"></span><span class="build-version">VFE Shield 1.0 · xem thử</span></div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+<main>
+  <header class="topbar">
+    <button class="btn subtle menu-btn" id="menu-btn" type="button" aria-label="Mở điều hướng" aria-expanded="false"><span class="ico ico-menu" aria-hidden="true"></span></button>
+    <div class="breadcrumb"><span class="crumb-root">Shield</span> <span>/</span> <b id="crumb">Tổng quan</b></div>
+    <div class="project-actions">
+      <span class="sandbox-tag" id="sandbox-tag" title="Không thu tiền thật" hidden>Sandbox</span>
+      <button class="btn subtle" id="theme-btn" type="button" aria-pressed="false" title="Đổi nền sáng / tối"><span class="ico ico-moon" aria-hidden="true"></span><span class="sr">Nền tối</span></button>
+      <div class="menu-wrap"><button class="btn subtle" id="user-btn" type="button" aria-haspopup="menu" aria-expanded="false"><span id="user-name"></span></button>
+        <div class="popover" id="user-menu" role="menu" hidden></div></div>
+    </div>
+  </header>
+  <div id="view" class="page" tabindex="-1"></div>
+  <footer>Vietnamese Font Editor · Shield <span>Bản xem thử trên máy: dữ liệu ở lại máy này.</span></footer>
+</main>
+</div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="confirm"><form method="dialog"><span class="eyebrow" id="confirm-eyebrow">Xác nhận</span><h2 id="confirm-title"></h2><p id="confirm-body"></p><div class="dialog-actions"><button class="btn" value="cancel">Huỷ</button><button class="btn primary" id="confirm-ok" value="ok">Đồng ý</button></div></form></dialog>
+<script src="/shield/assets/telemetry.js"></script>
+<script src="/shield/assets/shield.js"></script>
+</body></html>
